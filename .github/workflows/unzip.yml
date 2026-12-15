@@ -1,6 +1,7 @@
 name: Unzip Archive
 
 on:
+  workflow_dispatch: # <--- This enables the "Run workflow" button
   push:
     paths:
       - '**.zip'
@@ -9,7 +10,7 @@ jobs:
   extract:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Required only if committing extracted files back to the repo
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -20,7 +21,6 @@ jobs:
           mkdir -p extracted_files
           unzip -o archive.zip -d extracted_files/
 
-      # Optional: Commit the extracted files back to your repository
       - name: Commit extracted files
         run: |
           git config --global user.name "github-actions[bot]"
