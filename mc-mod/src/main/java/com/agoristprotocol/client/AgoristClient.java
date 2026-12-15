@@ -26,6 +26,12 @@ public class AgoristClient implements ClientModInitializer {
         topDownEnabled = enabled;
     }
 
+    private static GameRuntime runtimeInstance() {
+        // Replace GameRuntime.getInstance() with your GameRuntime's static accessor method,
+        // or return null if GameRuntime is managed elsewhere.
+        return GameRuntime.getInstance();
+    }
+
     @Override
     public void onInitializeClient() {
         openWorldKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -58,15 +64,15 @@ public class AgoristClient implements ClientModInitializer {
                 if (client.currentScreen instanceof AgoristWorldScreen) {
                     client.setScreen(null);
                 } else {
-                    client.setScreen(new AgoristWorldScreen(new GameRuntime()));
+                    client.setScreen(new AgoristWorldScreen(runtimeInstance()));
                 }
             }
 
             while (openMenuKey.wasPressed()) {
                 if (client.currentScreen instanceof AgoristScreen) {
-                    client.setScreen(new AgoristWorldScreen(new GameRuntime()));
+                    client.setScreen(new AgoristWorldScreen(runtimeInstance()));
                 } else {
-                    client.setScreen(new AgoristScreen(new GameRuntime()));
+                    client.setScreen(new AgoristScreen(runtimeInstance()));
                 }
             }
 
