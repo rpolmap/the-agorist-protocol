@@ -1,0 +1,71 @@
+name: Move extracted_files to Root & Build Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  move-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - name: Move contents of extracted_files to root
+        run: |
+          shopt -s dotglob nullglob
+          if [ -d "extracted_files" ]; then
+            for item in extracted_files/*; do
+              name="$(basename "$item")"
+              if [ -e "$name" ]; then
+                rm -rf "$name"
+              fi
+              mv "$item" .
+            done
+            rmdir extracted_files 2>/dev/null || rm -rf extracted_files
+          fi
+          ls -la
+
+      - name: Commit and push moved files
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "Move extracted_files contents to repository root"
+            git push
+          else
+            echo "No file changes to commit."
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Run core runtime smoke test
+        run: |
+          mkdir -p mc-mod/build/core-test
+          javac --release 21 -d mc-mod/build/core-test mc-mod/src/main/java/com/agoristprotocol/game/GameRuntime.java mc-mod/src/test/java/com/agoristprotocol/game/GameRuntimeSmokeTest.java
+          java -ea -cp mc-mod/build/core-test com.agoristprotocol.game.GameRuntimeSmokeTest
+
+      - name: Build Fabric JAR
+        run: |
+          cd mc-mod
+          gradle --no-daemon clean build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agorist-protocol-fabric-1.21.1
+          path: mc-mod/build/libs/*.jar
