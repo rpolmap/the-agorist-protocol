@@ -1,0 +1,30 @@
+name: Unzip Archive
+
+on:
+  push:
+    paths:
+      - '**.zip'
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Required only if committing extracted files back to the repo
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip file
+        run: |
+          mkdir -p extracted_files
+          unzip -o archive.zip -d extracted_files/
+
+      # Optional: Commit the extracted files back to your repository
+      - name: Commit extracted files
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@https://github.com"
+          git add extracted_files/
+          git commit -m "Extract archive.zip" || echo "No changes to commit"
+          git push
