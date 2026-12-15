@@ -1,10 +1,10 @@
 name: Unzip Archive
 
 on:
-  workflow_dispatch: # <--- This enables the "Run workflow" button
+  workflow_dispatch:
   push:
     paths:
-      - '**.zip'
+      - 'files.zip'
 
 jobs:
   extract:
@@ -16,15 +16,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip file
+      - name: Unzip files.zip
         run: |
           mkdir -p extracted_files
-          unzip -o archive.zip -d extracted_files/
+          unzip -o file.zip -d extracted_files/
 
       - name: Commit extracted files
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@https://github.com"
+          git config --global user.email "41898282+github-actions[bot]@https://github.com"
           git add extracted_files/
-          git commit -m "Extract archive.zip" || echo "No changes to commit"
+          git commit -m "Extract files.zip" || echo "No changes to commit"
           git push
