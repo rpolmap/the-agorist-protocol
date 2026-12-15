@@ -62,7 +62,7 @@ public class AgoristScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         this.renderBackground(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithRenderer(
+        context.drawCenteredText(
                 this.textRenderer,
                 Text.literal("THE AGORIST PROTOCOL // MENU"),
                 this.width / 2,
