@@ -122,7 +122,7 @@ public final class AgoristWorldScreen extends Screen {
                 if (upDown && !upChoiceWasDown) {
                     dialogueChoiceIndex = (dialogueChoiceIndex - 1 + node.choices().size()) % node.choices().size();
                 }
-                if (dnDown && !dnChoiceWasDown) {
+                if (dnDown && !downChoiceWasDown) {
                     dialogueChoiceIndex = (dialogueChoiceIndex + 1) % node.choices().size();
                 }
                 if (okDown && !confirmChoiceWasDown) {
@@ -137,7 +137,7 @@ public final class AgoristWorldScreen extends Screen {
                     }
                 }
                 upChoiceWasDown = upDown;
-                dnChoiceWasDown = dnDown;
+                downChoiceWasDown = dnDown;
                 confirmChoiceWasDown = okDown;
             } else {
                 activeDialogueId = null;
