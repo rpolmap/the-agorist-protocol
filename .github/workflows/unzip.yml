@@ -19,7 +19,7 @@ jobs:
       - name: Unzip files.zip
         run: |
           mkdir -p extracted_files
-          unzip -o file.zip -d extracted_files/
+          unzip -o files.zip -d extracted_files/
 
       - name: Commit extracted files
         run: |
