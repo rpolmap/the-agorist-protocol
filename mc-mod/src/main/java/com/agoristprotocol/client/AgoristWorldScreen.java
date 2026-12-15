@@ -11,11 +11,12 @@ public class AgoristWorldScreen extends Screen {
     private boolean compactHud = false;
     private int playerOffsetX = 0;
     private int playerOffsetY = 0;
-    private String lastActionMessage = "Completed contract: Legacy GPU Smuggling.";
+    private String lastActionMessage = "";
 
     public AgoristWorldScreen(GameRuntime runtime) {
         super(Text.literal("The Agorist Protocol"));
         this.runtime = runtime;
+        this.lastActionMessage = runtime.lastNotification();
     }
 
     public void toggleCompactHud() {
@@ -34,12 +35,13 @@ public class AgoristWorldScreen extends Screen {
 
     @Override
     public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        context.fill(0, 0, this.width, this.height, 0x99090D11);
+        // Intentionally empty: render() paints its own backdrop so Screen.render() does not darken it twice.
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        this.renderBackground(context, mouseX, mouseY, delta);
+        // Screen.render() at the end draws the background; panels below are drawn on top of it.
+        context.fill(0, 0, this.width, this.height, 0x99090D11);
 
         int pad = 10;
         int leftWidth = Math.min(300, Math.max(160, (this.width / 2) - (pad * 2)));
@@ -53,11 +55,11 @@ public class AgoristWorldScreen extends Screen {
         context.fill(pad, pad, pad + leftWidth, pad + leftHeight, 0xCC0D1518);
         drawBorder(context, pad, pad, leftWidth, leftHeight, 0xFF28A774);
 
-        context.drawText(this.textRenderer, Text.literal("THE AGORIST PROTOCOL // 2030"), pad + 8, pad + 8, 0xFF39E58C, false);
-        context.drawText(this.textRenderer, Text.literal("Docklands Container Market, New Veridia"), pad + 8, pad + 20, 0xFFCCCCCC, false);
-        context.drawText(this.textRenderer, Text.literal("XMR: 65.0 | Gold: 2.0g | Contraband: 10"), pad + 8, pad + 32, 0xFFE5B84B, false);
-        context.drawText(this.textRenderer, Text.literal("Rep: 56/100 | Heat: 17% | Collapse: 3.0%"), pad + 8, pad + 44, 0xFF9CD6B8, false);
-        context.drawText(this.textRenderer, Text.literal("HP: 100/100 | Lv.1 | Day 1"), pad + 8, pad + 56, 0xFFFFFFFF, false);
+        context.drawText(this.textRenderer, Text.literal("THE AGORIST PROTOCOL // 2038"), pad + 8, pad + 8, 0xFF39E58C, false);
+        context.drawText(this.textRenderer, Text.literal(this.runtime.locationName()), pad + 8, pad + 20, 0xFFCCCCCC, false);
+        context.drawText(this.textRenderer, Text.literal(String.format("XMR-X: %.1f | Gold: %.1fg | Contraband: %.1f", this.runtime.credits(), this.runtime.goldGrams(), this.runtime.contrabandValue())), pad + 8, pad + 32, 0xFFE5B84B, false);
+        context.drawText(this.textRenderer, Text.literal(String.format("Rep: %.0f/100 | Heat: %.0f%% | Collapse: %.1f%%", this.runtime.generalReputation(), this.runtime.heat(), this.runtime.collapseIndex())), pad + 8, pad + 44, 0xFF9CD6B8, false);
+        context.drawText(this.textRenderer, Text.literal(String.format("HP: %d/%d | Lv.%d | Day %d", this.runtime.health(), this.runtime.maxHealth(), this.runtime.level(), this.runtime.day())), pad + 8, pad + 56, 0xFFFFFFFF, false);
         context.drawText(this.textRenderer, Text.literal(this.lastActionMessage), pad + 8, pad + 70, 0xFFE5B84B, false);
 
         if (!this.compactHud) {
@@ -108,6 +110,14 @@ public class AgoristWorldScreen extends Screen {
 
         if (keyCode == GLFW.GLFW_KEY_ESCAPE && this.client != null) {
             this.client.setScreen(new AgoristScreen(this.runtime));
+            return true;
+        }
+        if (keyCode == GLFW.GLFW_KEY_G && this.client != null) {
+            this.client.setScreen(null);
+            return true;
+        }
+        if (keyCode == GLFW.GLFW_KEY_O) {
+            toggleCompactHud();
             return true;
         }
         if (keyCode == GLFW.GLFW_KEY_M && this.client != null) {
