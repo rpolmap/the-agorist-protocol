@@ -257,26 +257,26 @@ public final class GameRuntime {
         dialogues.put("vex_bye", new DialogueNode("vex_bye", "VEX",
             "Keep your keys offline. Press [M] to open the Field Menu anytime.",
             List.of(new DialogueChoice("\"Alright.\"", "END", null, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null, null))));
-        dialogues.put("mara_clinic", new DialogueNode("MARA // CLINIC COOPERATIVE",
+        dialogues.put("mara_clinic", new DialogueNode("mara_clinic", "MARA // CLINIC COOPERATIVE",
             "The state clinic checks social credit before treating a fever. Our cooperative runs on voluntary aid and off-ledger XMR-X.",
             List.of(
                 new DialogueChoice("Donate 5 XMR-X (+4 Rep, +1.5% Collapse)", "END", null, 5.0, 0, -5.0, 0, 0, 4.0, 1.5, "clinic_supported", "water_price", "water_price", "clinic", null, null),
                 new DialogueChoice("Negotiate partnership (requires 55 Rep)", "END", null, 0, 55.0, 0, 0, 0, 3.0, 1.0, "clinic_contact", null, null, null, "field_medicine", null),
                 new DialogueChoice("\"Stay safe, Mara.\"", "END", null, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null, null)
             )));
-        dialogues.put("ghostline_contact", new DialogueNode("ADA // GHOSTLINE NODEKEEPER",
+        dialogues.put("ghostline_contact", new DialogueNode("ghostline_contact", "ADA // GHOSTLINE NODEKEEPER",
             "The Mesh keeps packets encrypted and resilient against GHD censorship. Keep your nodes patched and your NAP intact.",
             List.of(
                 new DialogueChoice("Fund relay reserve (-10 XMR-X, +3 Rep, +1.5% Collapse)", "END", null, 10.0, 0, -10.0, 0, 0, 3.0, 1.5, "ghostline_trusted", "signal_static", "signal_static", "relay", "relay_key", null),
                 new DialogueChoice("\"Disconnect.\"", "END", null, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null, null)
             )));
-        dialogues.put("borderlands_contact", new DialogueNode("IVO // CHARTER ARBITRATOR (DRO)",
+        dialogues.put("borderlands_contact", new DialogueNode("borderlands_contact", "IVO // CHARTER ARBITRATOR (DRO)",
             "Competing DROs enforce contracts through reputation and escrow rather than state coercion.",
             List.of(
                 new DialogueChoice("Pledge 8 XMR-X to arbitration reserve (+4 Rep)", "END", null, 8.0, 0, -8.0, 0, 0, 4.0, 1.5, "arbitration_reserve", "arbitration", "arbitration", "dro", null, null),
                 new DialogueChoice("\"Step back.\"", "END", null, 0, 0, 0, 0, 0, 0, 0, null, null, null, null, null, null)
             )));
-        dialogues.put("pelagic_contact", new DialogueNode("SOL // PELAGIC ENGINEER",
+        dialogues.put("pelagic_contact", new DialogueNode("pelagic_contact", "SOL // PELAGIC ENGINEER",
             "Offshore platforms host untaxed compute and maritime relays out of GHD tax reach.",
             List.of(
                 new DialogueChoice("Invest 10 XMR-X in platform stability (+3 Rep)", "END", null, 10.0, 0, -10.0, 0, 0, 3.0, 1.5, "pelagic_stake", "open_seas", "open_seas", "seastead", null, null),
