@@ -16,7 +16,8 @@ public class AgoristClient implements ClientModInitializer {
     public static KeyBinding openMenuKey;
     public static KeyBinding toggleOverlayKey;
 
-    private static boolean topDownEnabled = true;
+    // Off by default: forcing a straight-down pitch would make normal first-person play unusable.
+    private static boolean topDownEnabled = false;
 
     public static boolean isTopDownEnabled() {
         return topDownEnabled;
@@ -27,9 +28,7 @@ public class AgoristClient implements ClientModInitializer {
     }
 
     private static GameRuntime runtimeInstance() {
-        // Replace GameRuntime.getInstance() with your GameRuntime's static accessor method,
-        // or return null if GameRuntime is managed elsewhere.
-        return GameRuntime.getInstance();
+        return GameRuntime.get();
     }
 
     @Override
