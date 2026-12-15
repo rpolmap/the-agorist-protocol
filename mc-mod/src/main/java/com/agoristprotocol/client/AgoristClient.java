@@ -16,6 +16,16 @@ public class AgoristClient implements ClientModInitializer {
     public static KeyBinding openMenuKey;
     public static KeyBinding toggleOverlayKey;
 
+    private static boolean topDownEnabled = true;
+
+    public static boolean isTopDownEnabled() {
+        return topDownEnabled;
+    }
+
+    public static void setTopDownEnabled(boolean enabled) {
+        topDownEnabled = enabled;
+    }
+
     @Override
     public void onInitializeClient() {
         openWorldKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -48,15 +58,15 @@ public class AgoristClient implements ClientModInitializer {
                 if (client.currentScreen instanceof AgoristWorldScreen) {
                     client.setScreen(null);
                 } else {
-                    client.setScreen(new AgoristWorldScreen(GameRuntime.getOrCreate()));
+                    client.setScreen(new AgoristWorldScreen(new GameRuntime()));
                 }
             }
 
             while (openMenuKey.wasPressed()) {
                 if (client.currentScreen instanceof AgoristScreen) {
-                    client.setScreen(new AgoristWorldScreen(GameRuntime.getOrCreate()));
+                    client.setScreen(new AgoristWorldScreen(new GameRuntime()));
                 } else {
-                    client.setScreen(new AgoristScreen(GameRuntime.getOrCreate()));
+                    client.setScreen(new AgoristScreen(new GameRuntime()));
                 }
             }
 
@@ -64,10 +74,9 @@ public class AgoristClient implements ClientModInitializer {
                 if (client.currentScreen instanceof AgoristWorldScreen screen) {
                     screen.toggleCompactHud();
                 } else {
-                    client.setScreen(new AgoristWorldScreen(GameRuntime.getOrCreate()));
+                    topDownEnabled = !topDownEnabled;
                 }
             }
         });
     }
 }
-
