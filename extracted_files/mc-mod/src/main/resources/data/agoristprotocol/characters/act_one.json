@@ -1,0 +1,49 @@
+{
+  "characters": [
+    {
+      "id": "vex",
+      "name": "Vex",
+      "role": "Cypherpunk Broker",
+      "district": "underbelly",
+      "x": 19.5,
+      "y": 19.5,
+      "dialogue": "vex_intro"
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "role": "Clinic Cooperative Lead",
+      "district": "underbelly",
+      "x": 28.0,
+      "y": 22.0,
+      "dialogue": "mara_clinic"
+    },
+    {
+      "id": "ada",
+      "name": "Ada",
+      "role": "Ghostline Nodekeeper",
+      "district": "mesh",
+      "x": 24.0,
+      "y": 20.0,
+      "dialogue": "ghostline_contact"
+    },
+    {
+      "id": "ivo",
+      "name": "Ivo",
+      "role": "Charter Arbitrator (DRO)",
+      "district": "borderlands",
+      "x": 26.0,
+      "y": 18.0,
+      "dialogue": "borderlands_contact"
+    },
+    {
+      "id": "sol",
+      "name": "Sol",
+      "role": "Pelagic Seastead Engineer",
+      "district": "high_seas",
+      "x": 22.0,
+      "y": 18.0,
+      "dialogue": "pelagic_contact"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "acts": [
+    {
+      "act": 1,
+      "name": "The Grey Market Hustle",
+      "range": "0% - 20%"
+    },
+    {
+      "act": 2,
+      "name": "Counter-Economics at Scale",
+      "range": "20% - 45%"
+    },
+    {
+      "act": 3,
+      "name": "Privatizing Defence & Security",
+      "range": "45% - 70%"
+    },
+    {
+      "act": 4,
+      "name": "Sovereign Seasteads & Orbital Nodes",
+      "range": "70% - 90%"
+    },
+    {
+      "act": 5,
+      "name": "The Great Unbundling",
+      "range": "90% - 100%"
+    }
+  ]
+}

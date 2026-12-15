@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "agoristprotocol",
+  "version": "${version}",
+  "name": "The Agorist Protocol",
+  "description": "Near-future 2038 counter-economics & agorist RPG mod for Minecraft Fabric 1.21.1.",
+  "authors": [
+    "Agorist Protocol Team"
+  ],
+  "contact": {
+    "sources": "https://github.com/agorist-protocol/the-agorist-protocol"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.agoristprotocol.client.AgoristClient"
+    ]
+  },
+  "mixins": [
+    "agoristprotocol.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.5+1.21.1"
+  }
+}

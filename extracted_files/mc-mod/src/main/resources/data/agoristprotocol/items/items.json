@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "id": "medical_filters",
+      "name": "Medical Filters",
+      "value": 4.0,
+      "stack_size": 16,
+      "type": "medical",
+      "description": "Reusable particulate and pathogen filters."
+    },
+    {
+      "id": "clean_water",
+      "name": "Clean Water",
+      "value": 2.0,
+      "stack_size": 16,
+      "type": "supply",
+      "description": "Purified water in sealed pouches (+4 HP)."
+    },
+    {
+      "id": "scrap_metal",
+      "name": "Scrap Metal",
+      "value": 2.0,
+      "stack_size": 32,
+      "type": "material",
+      "description": "Salvaged alloy stock."
+    },
+    {
+      "id": "circuit_board",
+      "name": "Circuit Board",
+      "value": 6.0,
+      "stack_size": 16,
+      "type": "material",
+      "description": "Tested controller and compute board."
+    },
+    {
+      "id": "encrypted_phone",
+      "name": "Encrypted Phone",
+      "value": 3.0,
+      "stack_size": 8,
+      "type": "tool",
+      "description": "Hardened handset with local-only keys."
+    },
+    {
+      "id": "relay_parts",
+      "name": "Relay Parts",
+      "value": 7.0,
+      "stack_size": 12,
+      "type": "material",
+      "description": "Low-power mesh relay components."
+    },
+    {
+      "id": "ration_pack",
+      "name": "Ration Pack",
+      "value": 3.0,
+      "stack_size": 16,
+      "type": "supply",
+      "description": "Long-life ration pack (+12 HP)."
+    },
+    {
+      "id": "untaxed_crate",
+      "name": "Untaxed Cargo Crate",
+      "value": 10.0,
+      "stack_size": 8,
+      "type": "contraband",
+      "description": "Sealed hardware crate with no GHD manifest."
+    },
+    {
+      "id": "repair_kit",
+      "name": "Repair Kit",
+      "value": 5.0,
+      "stack_size": 12,
+      "type": "tool",
+      "description": "Field tools and replacement components."
+    },
+    {
+      "id": "field_medicine",
+      "name": "Field Medicine",
+      "value": 8.0,
+      "stack_size": 10,
+      "type": "medical",
+      "description": "Off-ledger trauma kit (+45 HP)."
+    },
+    {
+      "id": "copper_wire",
+      "name": "Copper Wire",
+      "value": 2.5,
+      "stack_size": 32,
+      "type": "material",
+      "description": "Conductive wiring for relays and rigs."
+    },
+    {
+      "id": "relay_key",
+      "name": "One-Use Relay Key",
+      "value": 6.0,
+      "stack_size": 10,
+      "type": "tool",
+      "description": "Cryptographic key for bridging mesh nodes."
+    },
+    {
+      "id": "weapon_parts",
+      "name": "Defense Hardware",
+      "value": 9.0,
+      "stack_size": 8,
+      "type": "contraband",
+      "description": "Machined hardware for perimeter defense."
+    },
+    {
+      "id": "fuel_canister",
+      "name": "Fuel Canister",
+      "value": 4.5,
+      "stack_size": 12,
+      "type": "supply",
+      "description": "Off-grid generator fuel."
+    },
+    {
+      "id": "contraband_electronics",
+      "name": "Contraband Electronics",
+      "value": 12.0,
+      "stack_size": 8,
+      "type": "contraband",
+      "description": "Unregistered legacy GPUs and radios."
+    }
+  ]
+}

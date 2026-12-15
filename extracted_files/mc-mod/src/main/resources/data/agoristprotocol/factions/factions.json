@@ -1,0 +1,29 @@
+{
+  "factions": [
+    {
+      "id": "free_exchange",
+      "name": "Free Exchange",
+      "belief": "Voluntary trade, counter-economics, and unbundled private services."
+    },
+    {
+      "id": "ghostline",
+      "name": "Ghostline",
+      "belief": "Cypherpunk privacy, encrypted mesh relays, and censorship resistance."
+    },
+    {
+      "id": "iron_meridian",
+      "name": "Iron Meridian",
+      "belief": "Consent-bound mutual defense, DRO enforcement, and strict NAP adherence."
+    },
+    {
+      "id": "helix",
+      "name": "Helix Corporation",
+      "belief": "State-backed megacorporate monopolies and biometric compliance."
+    },
+    {
+      "id": "ghd",
+      "name": "Global Hegemony Directorate",
+      "belief": "Programmable CBDCs, total surveillance, and central taxation."
+    }
+  ]
+}

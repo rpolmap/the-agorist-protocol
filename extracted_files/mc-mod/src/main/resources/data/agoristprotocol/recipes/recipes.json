@@ -1,0 +1,54 @@
+{
+  "recipes": [
+    {
+      "id": "craft_relay_parts",
+      "name": "Assemble Relay Parts",
+      "output_id": "relay_parts",
+      "output_qty": 1,
+      "inputs": {
+        "circuit_board": 1,
+        "copper_wire": 2
+      }
+    },
+    {
+      "id": "craft_field_med",
+      "name": "Pack Field Medicine",
+      "output_id": "field_medicine",
+      "output_qty": 1,
+      "inputs": {
+        "medical_filters": 1,
+        "clean_water": 1
+      }
+    },
+    {
+      "id": "craft_repair_kit",
+      "name": "Build Repair Kit",
+      "output_id": "repair_kit",
+      "output_qty": 1,
+      "inputs": {
+        "scrap_metal": 2,
+        "copper_wire": 1
+      }
+    },
+    {
+      "id": "craft_encrypted_phone",
+      "name": "Flash Encrypted Phone",
+      "output_id": "encrypted_phone",
+      "output_qty": 1,
+      "inputs": {
+        "circuit_board": 1,
+        "relay_key": 1
+      }
+    },
+    {
+      "id": "craft_defense_hw",
+      "name": "Machine Defense Hardware",
+      "output_id": "weapon_parts",
+      "output_qty": 1,
+      "inputs": {
+        "scrap_metal": 2,
+        "repair_kit": 1
+      }
+    }
+  ]
+}

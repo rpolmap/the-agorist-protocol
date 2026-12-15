@@ -1,0 +1,36 @@
+{
+  "businesses": [
+    {
+      "id": "clinic",
+      "name": "Clinic Cooperative",
+      "district": "underbelly",
+      "cost": 25.0,
+      "daily_income": 2.5,
+      "description": "Unlicensed medical & water-filter cooperative serving citizens regardless of GHD social credit."
+    },
+    {
+      "id": "salvage",
+      "name": "Salvage Yard",
+      "district": "underbelly",
+      "cost": 40.0,
+      "daily_income": 4.0,
+      "description": "Strips legacy server racks, copper busbars, and shipping container steel."
+    },
+    {
+      "id": "market",
+      "name": "Night Market Stall",
+      "district": "underbelly",
+      "cost": 55.0,
+      "daily_income": 5.5,
+      "description": "Off-ledger XMR-X and physical gold exchange in the Docklands tunnels."
+    },
+    {
+      "id": "workshop",
+      "name": "Repair Workshop",
+      "district": "borderlands",
+      "cost": 70.0,
+      "daily_income": 7.0,
+      "description": "Hardens relays, drone airframes, and off-grid solar inverters."
+    }
+  ]
+}

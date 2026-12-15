@@ -1,0 +1,230 @@
+{
+  "dialogues": {
+    "vex_intro": {
+      "speaker": "VEX // CYPHERPUNK BROKER",
+      "text": "New Veridia. Docklands. 02:13, 2038. Rain hammers the container roofs while a GHD biometric sweep clears the quay every eleven minutes. \"Cash is dead, CBDCs track every heartbeat, and the Directorate calls your breathing a taxable event. Let's route around their ledger.\"",
+      "choices": [
+        {
+          "text": "\"I'm in. Show me the opening plays.\"",
+          "next": "vex_offer",
+          "effects": {
+            "flag": "met_vex",
+            "reputation": 2.0
+          }
+        },
+        {
+          "text": "\"I don't trust brokers in the rain.\"",
+          "next": "vex_bye",
+          "effects": {
+            "flag": "met_vex",
+            "reputation": -2.0
+          }
+        }
+      ]
+    },
+    "vex_offer": {
+      "speaker": "VEX",
+      "text": "Three live openings tonight: smuggle a legacy GPU crate past GHD checkpoints, fund a local Ghostline mesh relay, or supply Mara's clinic cooperative with medical filters.",
+      "choices": [
+        {
+          "text": "Take the GPU smuggling run (+15 XMR-X, +12% Heat, +1.5% Collapse).",
+          "next": "vex_done",
+          "effects": {
+            "contract": "gpu_run"
+          }
+        },
+        {
+          "text": "Fund a local mesh relay (-12 XMR-X, +3% Heat, +2.0% Collapse).",
+          "next": "vex_done",
+          "effects": {
+            "contract": "mesh_relay"
+          }
+        },
+        {
+          "text": "Supply the clinic cooperative (-8 XMR-X, +6 Rep, +1.5% Collapse).",
+          "next": "vex_done",
+          "effects": {
+            "contract": "clinic_supply"
+          }
+        },
+        {
+          "text": "I'll scout the market first.",
+          "next": "vex_bye"
+        }
+      ]
+    },
+    "vex_done": {
+      "speaker": "VEX",
+      "text": "Keep your keys offline, your contracts voluntary, and your NAP clean. Every untaxed exchange starves the Directorate.",
+      "choices": [
+        {
+          "text": "\"Moving out.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "vex_bye": {
+      "speaker": "VEX",
+      "text": "Rain won't stop. Open the Field Menu [M] whenever you want to trade, take contracts, or travel.",
+      "choices": [
+        {
+          "text": "\"See you.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "mara_clinic": {
+      "speaker": "MARA // CLINIC COOPERATIVE",
+      "text": "GHD clinics now lock insulin and trauma care behind biometric social credit scores. Our cooperative treats everyone for XMR-X, gold, or mutual aid.",
+      "choices": [
+        {
+          "text": "Donate 5 XMR-X to keep filters and clean water stocked.",
+          "next": "mara_thanks",
+          "conditions": {
+            "min_xmr": 5.0
+          },
+          "effects": {
+            "xmr": -5.0,
+            "reputation": 4.0,
+            "collapse": 1.5,
+            "flag": "clinic_supported"
+          }
+        },
+        {
+          "text": "Propose a formal cooperative partnership.",
+          "next": "mara_partner",
+          "conditions": {
+            "min_reputation": 55.0
+          },
+          "effects": {
+            "flag": "clinic_contact",
+            "reputation": 3.0
+          }
+        },
+        {
+          "text": "\"Stay strong, Mara.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "mara_thanks": {
+      "speaker": "MARA",
+      "text": "Zero state paperwork, zero biometric scans. Thank you\u2014people will live because of this.",
+      "choices": [
+        {
+          "text": "\"Keep the generators running.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "mara_partner": {
+      "speaker": "MARA",
+      "text": "Your reputation across the counter-economy holds weight. Let's link our supply ledger to your network.",
+      "choices": [
+        {
+          "text": "\"Agreed.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "ghostline_contact": {
+      "speaker": "ADA // GHOSTLINE NODEKEEPER",
+      "text": "The Mesh routes around GHD firewalls using onion-routed packet relays and zero-knowledge proofs. Keep traffic encrypted and civilians untouched.",
+      "choices": [
+        {
+          "text": "Fund satellite-ready relay reserve (-10 XMR-X, +1.5% Collapse).",
+          "next": "ghostline_thanks",
+          "conditions": {
+            "min_xmr": 10.0
+          },
+          "effects": {
+            "xmr": -10.0,
+            "reputation": 3.0,
+            "collapse": 1.5,
+            "flag": "ghostline_trusted"
+          }
+        },
+        {
+          "text": "\"Just checking the routing tables.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "ghostline_thanks": {
+      "speaker": "ADA",
+      "text": "Your relay key is live on the Mesh. No central kill-switch can touch it.",
+      "choices": [
+        {
+          "text": "\"Out.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "borderlands_contact": {
+      "speaker": "IVO // CHARTER ARBITRATOR (DRO)",
+      "text": "In the Borderlands, private Dispute Resolution Organizations replace state courts. If an arbitrator cheats, subscribers defect immediately.",
+      "choices": [
+        {
+          "text": "Pledge 8 XMR-X to the independent arbitration bond pool.",
+          "next": "ivo_thanks",
+          "conditions": {
+            "min_xmr": 8.0
+          },
+          "effects": {
+            "xmr": -8.0,
+            "reputation": 4.0,
+            "collapse": 1.5,
+            "flag": "arbitration_reserve"
+          }
+        },
+        {
+          "text": "\"I'll review the charter terms.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "ivo_thanks": {
+      "speaker": "IVO",
+      "text": "Transparent rules, voluntary jurisdiction, enforceable escrow. That is how law unbundles from the State.",
+      "choices": [
+        {
+          "text": "\"Fair enough.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "pelagic_contact": {
+      "speaker": "SOL // PELAGIC SEASTEAD ENGINEER",
+      "text": "Out in international waters, GHD tax collectors have no sovereign turf\u2014only naval blockades. Offshore compute and defense keep the unbundling moving.",
+      "choices": [
+        {
+          "text": "Invest 10 XMR-X in platform hull & power stability.",
+          "next": "sol_thanks",
+          "conditions": {
+            "min_xmr": 10.0
+          },
+          "effects": {
+            "xmr": -10.0,
+            "reputation": 3.0,
+            "collapse": 1.5,
+            "flag": "pelagic_stake"
+          }
+        },
+        {
+          "text": "\"I'll check back later.\"",
+          "next": "END"
+        }
+      ]
+    },
+    "sol_thanks": {
+      "speaker": "SOL",
+      "text": "Pelagic Station welcomes your node. Keep building alternatives worth defending.",
+      "choices": [
+        {
+          "text": "\"Understood.\"",
+          "next": "END"
+        }
+      ]
+    }
+  }
+}

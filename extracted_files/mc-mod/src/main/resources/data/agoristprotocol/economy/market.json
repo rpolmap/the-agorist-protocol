@@ -1,0 +1,8 @@
+{
+  "currencies": [
+    "Monero-X (XMR-X)",
+    "Physical Gold (g)",
+    "Contraband Value"
+  ],
+  "pricing_model": "Dynamic scarcity + daily market cycle; player sales increase stock and soften prices, purchases drain stock and raise prices."
+}

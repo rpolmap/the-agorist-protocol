@@ -1,0 +1,32 @@
+{
+  "zones": [
+    {
+      "id": "underbelly",
+      "name": "The Underbelly",
+      "district": "Docklands Container Market, New Veridia",
+      "travel_cost": 0.0,
+      "description": "Rain-slicked shipping containers, subway tunnels, and grey-market stalls."
+    },
+    {
+      "id": "mesh",
+      "name": "The Mesh",
+      "district": "Ghostline Relay Hub",
+      "travel_cost": 2.0,
+      "description": "Encrypted server nodes, zero-knowledge exchanges, and darknet relays."
+    },
+    {
+      "id": "borderlands",
+      "name": "The Borderlands",
+      "district": "Free Territory 7",
+      "travel_cost": 5.0,
+      "description": "Private charter roads, DRO arbitration halls, and off-grid workshops."
+    },
+    {
+      "id": "high_seas",
+      "name": "The High Seas",
+      "district": "Pelagic Station",
+      "travel_cost": 8.0,
+      "description": "Sovereign offshore platforms, maritime relays, and untaxed compute."
+    }
+  ]
+}

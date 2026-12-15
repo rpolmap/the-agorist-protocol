@@ -1,0 +1,76 @@
+{
+  "quests": [
+    {
+      "id": "first_exchange",
+      "title": "The First Exchange",
+      "act": 1,
+      "description": "Complete your first voluntary exchange outside the GHD ledger.",
+      "reward_xmr": 8.0,
+      "reward_rep": 3.0,
+      "reward_collapse": 1.5
+    },
+    {
+      "id": "signal_static",
+      "title": "A Signal in the Static",
+      "act": 1,
+      "description": "Establish a local mesh relay and connect the Underbelly to the Mesh.",
+      "reward_xmr": 12.0,
+      "reward_rep": 5.0,
+      "reward_collapse": 2.5
+    },
+    {
+      "id": "water_price",
+      "title": "Water Has a Price",
+      "act": 1,
+      "description": "Help the clinic cooperative secure clean water and medical filters.",
+      "reward_xmr": 5.0,
+      "reward_rep": 6.0,
+      "reward_collapse": 2.0
+    },
+    {
+      "id": "private_roads",
+      "title": "Roads Without Permission",
+      "act": 2,
+      "description": "Seed a voluntary delivery route in the Borderlands.",
+      "reward_xmr": 18.0,
+      "reward_rep": 7.0,
+      "reward_collapse": 4.0
+    },
+    {
+      "id": "arbitration",
+      "title": "A Better Court",
+      "act": 2,
+      "description": "Charter an independent Dispute Resolution Organization (DRO).",
+      "reward_xmr": 20.0,
+      "reward_rep": 8.0,
+      "reward_collapse": 5.0
+    },
+    {
+      "id": "neighbourhood_watch",
+      "title": "Mutual Defence",
+      "act": 3,
+      "description": "Fund a community defense charter bound by strict NAP rules.",
+      "reward_xmr": 10.0,
+      "reward_rep": 8.0,
+      "reward_collapse": 6.0
+    },
+    {
+      "id": "open_seas",
+      "title": "A Platform of Our Own",
+      "act": 4,
+      "description": "Secure a seastead foothold or orbital mesh uplink in international waters.",
+      "reward_xmr": 25.0,
+      "reward_rep": 10.0,
+      "reward_collapse": 8.0
+    },
+    {
+      "id": "global_nap",
+      "title": "The Global NAP Protocol",
+      "act": 5,
+      "description": "Bring voluntary networks into the Global NAP Protocol to complete the Great Unbundling.",
+      "reward_xmr": 50.0,
+      "reward_rep": 15.0,
+      "reward_collapse": 15.0
+    }
+  ]
+}
