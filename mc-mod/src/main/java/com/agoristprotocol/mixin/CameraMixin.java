@@ -1,4 +1,3 @@
-
 package com.agoristprotocol.mixin;
 
 import com.agoristprotocol.client.AgoristClient;
@@ -21,12 +20,22 @@ public abstract class CameraMixin {
     protected abstract void setPos(double x, double y, double z);
 
     @Inject(method = "update", at = @At("TAIL"))
-    private void agorist$forceOverhead(BlockView area, Entity focused, boolean thirdPerson, boolean inverseView, float tickDelta, CallbackInfo ci) {
+    private void agorist$forceOverhead(
+            BlockView area,
+            Entity focused,
+            boolean thirdPerson,
+            boolean inverseView,
+            float tickDelta,
+            CallbackInfo ci
+    ) {
         if (AgoristClient.isActive()) {
-            setRotation(180f, 90f);
-            setPos(MathHelper.lerp(tickDelta, focused.prevX, focused.getX()),
-                    MathHelper.lerp(tickDelta, focused.prevY, focused.getY()) + 18.0,
-                    MathHelper.lerp(tickDelta, focused.prevZ, focused.getZ()));
+            setRotation(180f, 78f);
+
+            setPos(
+                    MathHelper.lerp(tickDelta, focused.prevX, focused.getX()),
+                    MathHelper.lerp(tickDelta, focused.prevY, focused.getY()) + 14.0,
+                    MathHelper.lerp(tickDelta, focused.prevZ, focused.getZ())
+            );
         }
     }
 }
