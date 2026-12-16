@@ -1,10 +1,13 @@
+
 {
   "required": true,
   "minVersion": "0.8",
   "package": "com.agoristprotocol.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "CameraMixin"
+    "CameraMixin",
+    "LookLockMixin",
+    "HudMixin"
   ],
   "injectors": {
     "defaultRequire": 1
