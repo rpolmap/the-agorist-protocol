@@ -20,6 +20,7 @@ dependencies {
     mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -27,6 +28,7 @@ dependencies {
 
 processResources {
     inputs.property "version", project.version
+
     filesMatching("fabric.mod.json") {
         expand "version": project.version
     }
@@ -51,4 +53,42 @@ jar {
 
 test {
     useJUnitPlatform()
+}
+
+/*
+ * Build the Iris shader pack as a separate ZIP.
+ *
+ * The ZIP root will contain:
+ *
+ * shaders/
+ *   shaders.properties
+ *   gbuffers_terrain.vsh
+ *   gbuffers_terrain.fsh
+ *   composite.vsh
+ *   composite.fsh
+ */
+
+tasks.register('buildShaderpackZip', Zip) {
+    group = 'build'
+    description = 'Packages the Agorist Cinematic Iris shader pack.'
+
+    from("shaderpack/AgoristCinematic")
+
+    archiveFileName.set(
+        "${project.archives_base_name}-shaderpack-${project.version}.zip"
+    )
+
+    destinationDirectory.set(
+        layout.buildDirectory.dir("distributions")
+    )
+
+    includeEmptyDirs = false
+}
+
+/*
+ * Running the normal Gradle build also creates the shader pack.
+ */
+
+tasks.named('build') {
+    dependsOn tasks.named('buildShaderpackZip')
 }
