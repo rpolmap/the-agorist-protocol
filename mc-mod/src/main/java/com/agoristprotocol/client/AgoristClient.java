@@ -1,4 +1,3 @@
-java
 package com.agoristprotocol.client;
 
 import com.agoristprotocol.game.GameRuntime;
