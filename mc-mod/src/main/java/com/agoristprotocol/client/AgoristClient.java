@@ -1,4 +1,4 @@
-
+java
 package com.agoristprotocol.client;
 
 import com.agoristprotocol.game.GameRuntime;
@@ -69,6 +69,7 @@ public class AgoristClient implements ClientModInitializer {
                 return;
             }
             if (previousPerspective == null) previousPerspective = client.options.getPerspective();
+
             // Third person makes the player model render; CameraMixin then moves the camera overhead.
             client.options.setPerspective(Perspective.THIRD_PERSON_BACK);
             client.player.setYaw(180f); // north is always up, so W/A/S/D match the screen
@@ -86,9 +87,11 @@ public class AgoristClient implements ClientModInitializer {
     private static GameRuntime.NpcContact nearest(MinecraftClient client, GameRuntime game) {
         for (GameRuntime.NpcContact npc : game.npcsInCurrentZone()) {
             int i = GameRuntime.ZONES.indexOf(npc.zone());
+
             // Mara stands inside the clinic on the built map.
             double x = npc.id().equals("mara") ? 31.5 : npc.x() + (npc.x() % 1 == 0 ? 0.5 : 0);
             double z = npc.id().equals("mara") ? 21.5 : npc.y() + (npc.y() % 1 == 0 ? 0.5 : 0);
+
             if (Math.hypot(client.player.getX() - (i * SPACING + x), client.player.getZ() - z) <= 3.0) return npc;
         }
         return null;
@@ -97,6 +100,7 @@ public class AgoristClient implements ClientModInitializer {
     private static void talk(MinecraftClient client, GameRuntime game) {
         GameRuntime.NpcContact npc = nearest(client, game);
         if (npc == null) return;
+
         String id = npc.id().equals("vex") && game.hasFlag("met_vex") ? "vex_offer" : npc.dialogueId();
         client.setScreen(new DialogueScreen(game, game.dialogue(id)));
     }
@@ -106,10 +110,12 @@ public class AgoristClient implements ClientModInitializer {
             padCooldown--;
             return;
         }
+
         int zone = GameRuntime.ZONES.indexOf(game.district());
         double localX = client.player.getX() - zone * SPACING;
         double z = client.player.getZ();
         MinecraftServer server = client.getServer();
+
         if (server == null) return;
 
         // After a reload or emergency extraction, bring the player to the district the save says.
@@ -117,10 +123,15 @@ public class AgoristClient implements ClientModInitializer {
             teleport(client, server, zone * SPACING + 19.5, 27.5);
             return;
         }
+
         if (z < 23 || z >= 26) return;
+
         int target = localX >= 42 && localX < 45 ? zone + 1 : localX >= 3 && localX < 6 ? zone - 1 : -1;
+
         if (target < 0 || target >= GameRuntime.ZONES.size()) return;
+
         padCooldown = 40;
+
         if (game.travel(GameRuntime.ZONES.get(target))) {
             teleport(client, server, target * SPACING + (target > zone ? 8.5 : 39.5), 24.5);
         }
@@ -129,6 +140,7 @@ public class AgoristClient implements ClientModInitializer {
     private static void teleport(MinecraftClient client, MinecraftServer server, double x, double z) {
         padCooldown = 40;
         var uuid = client.player.getUuid();
+
         server.execute(() -> {
             ServerPlayerEntity player = server.getPlayerManager().getPlayer(uuid);
             if (player != null) player.requestTeleport(x, FEET, z);
@@ -137,22 +149,46 @@ public class AgoristClient implements ClientModInitializer {
 
     private static void drawHud(DrawContext context, GameRuntime game) {
         MinecraftClient client = MinecraftClient.getInstance();
+
         if (client.player == null || !isActive() || client.options.hudHidden) return;
+
         var font = client.textRenderer;
         int width = Math.min(260, context.getScaledWindowWidth() - 12);
         var note = font.wrapLines(Ui.text(game.lastNotification()), width - 12);
-        context.fill(6, 6, 6 + width, 62 + note.size() * 11, 0xC00D1518);
-        context.drawText(font, Ui.text(game.locationName()), 12, 12, 0xFF39E58C, false);
-        context.drawText(font, Ui.text(String.format("XMR-X %.1f  GOLD %.1fg  DAY %d", game.credits(), game.goldGrams(), game.day())), 12, 24, 0xFFE5B84B, false);
-        context.drawText(font, Ui.text(String.format("HP %d/%d  LV %d", game.health(), game.maxHealth(), game.level())), 12, 36, 0xFFFFFFFF, false);
-        context.drawText(font, Ui.text(String.format("REP %.0f  HEAT %.0f%%  COLLAPSE %.1f%%", game.generalReputation(), game.heat(), game.collapseIndex())), 12, 48, 0xFF9CD6B8, false);
+
+        context.fill(6, 6, 6 + width, 62 + note.size() * 11, 0xD8101418);
+
+        context.drawText(font, Ui.text(game.locationName()), 12, 12, 0xFFD19A45, false);
+
+        context.drawText(font,
+                Ui.text(String.format("XMR-X %.1f  GOLD %.1fg  DAY %d",
+                        game.credits(), game.goldGrams(), game.day())),
+                12, 24, 0xFFE0AD58, false);
+
+        context.drawText(font,
+                Ui.text(String.format("HP %d/%d  LV %d",
+                        game.health(), game.maxHealth(), game.level())),
+                12, 36, 0xFFFFFFFF, false);
+
+        context.drawText(font,
+                Ui.text(String.format("REP %.0f  HEAT %.0f%%  COLLAPSE %.1f%%",
+                        game.generalReputation(), game.heat(), game.collapseIndex())),
+                12, 48, 0xFF9BA7A9, false);
+
         for (int i = 0; i < note.size(); i++) {
-            context.drawText(font, note.get(i), 12, 60 + i * 11, 0xFFD8DEE9, false);
+            context.drawText(font, note.get(i), 12, 60 + i * 11, 0xFFD0D2D1, false);
         }
+
         if (client.currentScreen == null && nearest(client, game) != null) {
             String key = client.options.inventoryKey.getBoundKeyLocalizedText().getString();
-            context.drawCenteredTextWithShadow(font, Ui.text("[" + key + "] TALK"),
-                    context.getScaledWindowWidth() / 2, context.getScaledWindowHeight() - 32, 0xFFFFFFFF);
+
+            context.drawCenteredTextWithShadow(
+                    font,
+                    Ui.text("[" + key + "] TALK"),
+                    context.getScaledWindowWidth() / 2,
+                    context.getScaledWindowHeight() - 32,
+                    0xFFFFFFFF
+            );
         }
     }
 }
