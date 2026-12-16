@@ -1,3 +1,4 @@
+
 name: Build Minecraft Fabric Mod
 
 on:
@@ -27,6 +28,13 @@ jobs:
         run: |
           cd mc-mod
           gradle --no-daemon clean build
+      - name: Build map
+        run: python3 mc-mod/tools/build_map.py map/TheAgoristProtocol
+      - name: Upload map
+        uses: actions/upload-artifact@v4
+        with:
+          name: agorist-protocol-map
+          path: map/
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
