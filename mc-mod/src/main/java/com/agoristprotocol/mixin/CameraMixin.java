@@ -1,8 +1,10 @@
+
 package com.agoristprotocol.mixin;
 
 import com.agoristprotocol.client.AgoristClient;
 import net.minecraft.client.render.Camera;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.BlockView;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,11 +17,16 @@ public abstract class CameraMixin {
     @Shadow
     protected abstract void setRotation(float yaw, float pitch);
 
+    @Shadow
+    protected abstract void setPos(double x, double y, double z);
+
     @Inject(method = "update", at = @At("TAIL"))
-    private void agorist$forceOverhead(BlockView area, Entity focusedEntity, boolean thirdPerson, boolean inverseView, float tickDelta, CallbackInfo ci) {
-        if (AgoristClient.isTopDownEnabled()) {
-            Camera self = (Camera) (Object) this;
-            setRotation(self.getYaw(), 89.5f);
+    private void agorist$forceOverhead(BlockView area, Entity focused, boolean thirdPerson, boolean inverseView, float tickDelta, CallbackInfo ci) {
+        if (AgoristClient.isActive()) {
+            setRotation(180f, 90f);
+            setPos(MathHelper.lerp(tickDelta, focused.prevX, focused.getX()),
+                    MathHelper.lerp(tickDelta, focused.prevY, focused.getY()) + 18.0,
+                    MathHelper.lerp(tickDelta, focused.prevZ, focused.getZ()));
         }
     }
 }
