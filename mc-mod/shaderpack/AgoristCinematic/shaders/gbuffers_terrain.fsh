@@ -1,3 +1,4 @@
+
 #version 330 compatibility
 
 uniform sampler2D gtexture;
@@ -14,47 +15,33 @@ layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec4 albedo = texture(gtexture, texcoord) * glcolor;
-
-    if (albedo.a < alphaTestRef) {
-        discard;
-    }
+    if (albedo.a < alphaTestRef) discard;
 
     float blockLight = clamp(lmcoord.x, 0.0, 1.0);
     float skyLight = clamp(lmcoord.y, 0.0, 1.0);
 
-    blockLight = pow(blockLight, 1.25);
-    skyLight = pow(skyLight, 1.35);
+    // Block light (torches, lanterns and other lit blocks) is the
+    // dominant environmental light source.
+    blockLight = pow(blockLight, 1.55);
+    skyLight = pow(skyLight, 2.65);
 
-    // Dark, cold ambient environment.
+    // Extremely low ambient fill: unlit spaces should be almost black.
     vec3 ambient = mix(
-        vec3(0.018, 0.026, 0.041),
-        vec3(0.19, 0.235, 0.30),
+        vec3(0.0025, 0.0035, 0.006),
+        vec3(0.012, 0.016, 0.023),
         skyLight
     );
 
-    // Warm light from torches, lanterns and emissive blocks.
-    vec3 warmLight =
-        vec3(1.0, 0.48, 0.21) *
-        blockLight *
-        1.15;
+    // Warm, saturated pools of light from placed light sources.
+    vec3 warmLight = vec3(1.0, 0.39, 0.12) * blockLight * 1.75;
 
-    // Follow the sun during the day and moon at night.
+    // Keep directional daylight subdued so it never washes out the night.
     vec3 lightDirection = normalize(shadowLightPosition);
-
-    float directional = max(
-        dot(normalize(viewNormal), lightDirection),
-        0.0
-    );
-
-    vec3 daylight =
-        vec3(0.22, 0.24, 0.28) *
-        directional *
-        skyLight;
+    float directional = max(dot(normalize(viewNormal), lightDirection), 0.0);
+    vec3 daylight = vec3(0.025, 0.032, 0.048) * directional * skyLight;
 
     vec3 lighting = ambient + warmLight + daylight;
-
-    // Keep highlights controlled.
-    lighting = min(lighting, vec3(1.25));
+    lighting = min(lighting, vec3(1.15));
 
     fragColor = vec4(albedo.rgb * lighting, albedo.a);
 }
