@@ -30,29 +30,40 @@ public abstract class CameraMixin {
             float tickDelta,
             CallbackInfo ci
     ) {
-        if (AgoristClient.isActive()) {
-
-            // Less extreme overhead camera angle.
-            setRotation(180f, 62f);
-
-            // Keep the existing camera height/distance.
-            setPos(
-                    MathHelper.lerp(
-                        tickDelta,
-                        focused.prevX,
-                        focused.getX()
-                    ),
-                    MathHelper.lerp(
-                        tickDelta,
-                        focused.prevY,
-                        focused.getY()
-                    ) + 14.0,
-                    MathHelper.lerp(
-                        tickDelta,
-                        focused.prevZ,
-                        focused.getZ()
-                    )
-            );
+        if (!AgoristClient.isActive() || focused == null) {
+            return;
         }
+
+        final float pitch = 62.0f;
+        final double distance = 14.0;
+
+        double playerX = MathHelper.lerp(
+                tickDelta, focused.prevX, focused.getX()
+        );
+
+        double playerY = MathHelper.lerp(
+                tickDelta, focused.prevY, focused.getY()
+        );
+
+        double playerZ = MathHelper.lerp(
+                tickDelta, focused.prevZ, focused.getZ()
+        );
+
+        // Aim at the centre of the character.
+        double targetY = playerY + focused.getHeight() * 0.5;
+
+        double radians = Math.toRadians(pitch);
+
+        // Camera offset: above and behind the player.
+        double heightOffset = Math.sin(radians) * distance;
+        double depthOffset = Math.cos(radians) * distance;
+
+        setRotation(180.0f, pitch);
+
+        setPos(
+                playerX,
+                targetY + heightOffset,
+                playerZ + depthOffset
+        );
     }
 }
