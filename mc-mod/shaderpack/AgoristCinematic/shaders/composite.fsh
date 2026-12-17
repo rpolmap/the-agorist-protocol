@@ -1,7 +1,10 @@
 #version 330 compatibility
 
 uniform sampler2D colortex0;
+uniform sampler2D colortex2;
 uniform sampler2D depthtex0;
+uniform float near;
+uniform float far;
 uniform float viewWidth;
 uniform float viewHeight;
 
@@ -23,9 +26,8 @@ void main() {
     vec4 scene = texture(colortex0, uv);
     vec3 color = scene.rgb;
 
-    // Crush ambient exposure and deepen the cold shadows.
-    color = pow(max(color, vec3(0.0)), vec3(1.28));
-    color *= vec3(0.72, 0.78, 0.88);
+    // Slight cold grade without crushing the shadows.
+    color *= vec3(0.94, 0.97, 1.04);
 
     // A restrained warm pool of light follows the player.
     // The camera remains centered on the player, so this screen-space
@@ -36,12 +38,18 @@ void main() {
     playerLight = pow(max(playerLight, 0.0), 1.65);
     color += vec3(0.46, 0.205, 0.075) * playerLight * 0.78;
 
-    // Depth-based atmospheric fog: distant geometry disappears into
-    // a cold, nearly black haze while nearby lantern-lit areas remain clear.
+    // Fog by real distance in blocks. The camera is about 26 blocks from the player.
     float depth = texture(depthtex0, uv).r;
-    float fogAmount = smoothstep(0.965, 0.9995, depth);
-    vec3 fogColor = vec3(0.006, 0.009, 0.016);
-    color = mix(color, fogColor, fogAmount * 0.97);
+    float dist = 2.0 * near * far / (far + near - (2.0 * depth - 1.0) * (far - near));
+    float fogAmount = mix(0.22, 0.62, smoothstep(22.0, 48.0, dist));
+
+    // Torch and lantern light cuts through the fog.
+    float lit = smoothstep(0.25, 0.9, texture(colortex2, uv).r);
+    fogAmount *= 1.0 - 0.85 * lit;
+
+    vec3 fogColor = vec3(0.075, 0.095, 0.14);
+    color = mix(color, fogColor, fogAmount);
+    color += vec3(0.07, 0.035, 0.008) * lit;
 
     // Keep lantern/player highlights warm and readable.
     float highlights = smoothstep(0.22, 0.72, luminance(color));
@@ -50,7 +58,7 @@ void main() {
     // Strong cinematic vignette.
     vec2 centered = texcoord - 0.5;
     centered.x *= viewWidth / max(viewHeight, 1.0);
-    float vignette = 1.0 - 0.38 * smoothstep(0.18, 0.82, length(centered));
+    float vignette = 1.0 - 0.22 * smoothstep(0.30, 0.82, length(centered));
     color *= vignette;
 
     fragColor = vec4(max(color, vec3(0.0)), scene.a);
