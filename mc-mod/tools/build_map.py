@@ -153,6 +153,50 @@ def district(i):
         for x, z in ((2,18),(14,30),(16,12),(30,12),(45,17),(45,31)):
             put(o+x, FLOOR+1, z, "lantern")
 
+    # Sparse warm light sources: lanterns mark important routes and
+    # gathering points; individual torches provide smaller pools of light.
+    # All lights are placed as real world blocks, so Minecraft's block-light
+    # system can illuminate nearby terrain when the shader is enabled.
+    def lantern(x, z):
+        put(o+x, FLOOR+1, z, "lantern")
+
+    def torch(x, z):
+        put(o+x, FLOOR+1, z, "torch")
+
+    if i == 0:
+        # Market / waterfront district: light the main approaches and rooms.
+        for x, z in ((5, 18), (12, 27), (24, 18), (39, 27),
+                     (5, 34), (22, 34), (39, 18)):
+            lantern(x, z)
+        for x, z in ((18, 13), (25, 14), (38, 31), (10, 36)):
+            torch(x, z)
+
+    elif i == 1:
+        # Industrial district: widely spaced lights along the long lanes.
+        for x, z in ((5, 5), (23, 5), (42, 5), (5, 20),
+                     (42, 20), (5, 44), (23, 44), (42, 44)):
+            lantern(x, z)
+        for x, z in ((14, 12), (34, 12), (14, 36), (34, 36)):
+            torch(x, z)
+
+    elif i == 2:
+        # Village: lanterns flank the dirt road and light the farm buildings.
+        for x, z in ((8, 21), (17, 27), (29, 21), (39, 27),
+                     (18, 31), (31, 31)):
+            lantern(x, z)
+        for x, z in ((12, 20), (24, 20), (36, 20),
+                     (12, 27), (24, 27), (36, 27),
+                     (19, 8), (33, 38)):
+            torch(x, z)
+
+    else:
+        # Waterfront / industrial platform: keep lights on solid walkways.
+        for x, z in ((3, 18), (14, 30), (16, 11), (30, 11),
+                     (45, 17), (45, 31), (20, 35), (28, 35)):
+            lantern(x, z)
+        for x, z in ((8, 18), (14, 25), (34, 25), (40, 31)):
+            torch(x, z)
+
     # Gold = onward; copper = back.
     for present, x, b in (
         (i > 0, 4, "waxed_copper_block"),
