@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Camera.class)
 public abstract class CameraMixin {
+
     @Shadow
     protected abstract void setRotation(float yaw, float pitch);
 
@@ -30,12 +31,27 @@ public abstract class CameraMixin {
             CallbackInfo ci
     ) {
         if (AgoristClient.isActive()) {
-            setRotation(180f, 73f);
 
+            // Less extreme overhead camera angle.
+            setRotation(180f, 62f);
+
+            // Keep the existing camera height/distance.
             setPos(
-                    MathHelper.lerp(tickDelta, focused.prevX, focused.getX()),
-                    MathHelper.lerp(tickDelta, focused.prevY, focused.getY()) + 14.0,
-                    MathHelper.lerp(tickDelta, focused.prevZ, focused.getZ())
+                    MathHelper.lerp(
+                        tickDelta,
+                        focused.prevX,
+                        focused.getX()
+                    ),
+                    MathHelper.lerp(
+                        tickDelta,
+                        focused.prevY,
+                        focused.getY()
+                    ) + 14.0,
+                    MathHelper.lerp(
+                        tickDelta,
+                        focused.prevZ,
+                        focused.getZ()
+                    )
             );
         }
     }
