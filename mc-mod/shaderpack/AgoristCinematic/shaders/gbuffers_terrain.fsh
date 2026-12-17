@@ -10,8 +10,10 @@ in vec2 lmcoord;
 in vec4 glcolor;
 in vec3 viewNormal;
 
-/* RENDERTARGETS: 0 */
+/* RENDERTARGETS: 0,2 */
 layout(location = 0) out vec4 fragColor;
+// Block-light level, read by composite.fsh so lit places show through the fog.
+layout(location = 1) out vec4 lightMask;
 
 void main() {
     vec4 albedo = texture(gtexture, texcoord) * glcolor;
@@ -20,28 +22,24 @@ void main() {
     float blockLight = clamp(lmcoord.x, 0.0, 1.0);
     float skyLight = clamp(lmcoord.y, 0.0, 1.0);
 
-    // Block light (torches, lanterns and other lit blocks) is the
-    // dominant environmental light source.
-    blockLight = pow(blockLight, 1.55);
-    skyLight = pow(skyLight, 2.65);
+    // Torches, lanterns and other lit blocks. A gentle curve lets the pools reach further.
+    float glow = pow(blockLight, 1.25);
 
-    // Extremely low ambient fill: unlit spaces should be almost black.
+    // Dim night fill: unlit ground is dark blue but still readable.
     vec3 ambient = mix(
-        vec3(0.0025, 0.0035, 0.006),
-        vec3(0.012, 0.016, 0.023),
+        vec3(0.16, 0.19, 0.26),
+        vec3(0.30, 0.35, 0.46),
         skyLight
     );
 
-    // Warm, saturated pools of light from placed light sources.
-    vec3 warmLight = vec3(1.0, 0.39, 0.12) * blockLight * 1.75;
+    vec3 warmLight = vec3(1.0, 0.62, 0.30) * glow * 1.25;
 
-    // Keep directional daylight subdued so it never washes out the night.
     vec3 lightDirection = normalize(shadowLightPosition);
     float directional = max(dot(normalize(viewNormal), lightDirection), 0.0);
-    vec3 daylight = vec3(0.025, 0.032, 0.048) * directional * skyLight;
+    vec3 daylight = vec3(0.08, 0.10, 0.14) * directional * skyLight;
 
-    vec3 lighting = ambient + warmLight + daylight;
-    lighting = min(lighting, vec3(1.15));
+    vec3 lighting = min(ambient + warmLight + daylight, vec3(1.25));
 
+    lightMask = vec4(glow, 0.0, 0.0, 1.0);
     fragColor = vec4(albedo.rgb * lighting, albedo.a);
 }
