@@ -1,4 +1,3 @@
-
 """Writes the Agorist Protocol world save (Java 1.21.1) with no dependencies.
 Usage: python3 build_map.py <output_folder>"""
 import gzip, io, pathlib, random, struct, sys, time, uuid, zlib
@@ -376,7 +375,6 @@ def level():
             }
         },
         "GameRules": {},
-        "Player": {},
         "SpawnAngle": Float(0),
         "WanderingTraderSpawnChance": 0,
         "WanderingTraderSpawnDelay": 0,
