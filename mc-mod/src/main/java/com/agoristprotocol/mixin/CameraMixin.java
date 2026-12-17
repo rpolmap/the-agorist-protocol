@@ -1,3 +1,4 @@
+
 package com.agoristprotocol.mixin;
 
 import com.agoristprotocol.client.AgoristClient;
@@ -29,7 +30,7 @@ public abstract class CameraMixin {
             CallbackInfo ci
     ) {
         if (AgoristClient.isActive()) {
-            setRotation(180f, 78f);
+            setRotation(180f, 73f);
 
             setPos(
                     MathHelper.lerp(tickDelta, focused.prevX, focused.getX()),
